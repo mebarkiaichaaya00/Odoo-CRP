@@ -1,0 +1,21 @@
+<odoo>
+    <report
+            id="action_report_decision"
+            string="Fiche Décision Locale"
+            model="recours.decision"
+            report_type="qweb-pdf"
+            name="gestion_recours.fiche_decision"
+            file="gestion_recours.fiche_decision"
+
+    />
+    <report
+            id="action_report_decisionN"
+            string="Fiche Décision Nationale"
+            model="recours.decision"
+            report_type="qweb-pdf"
+            name="gestion_recours.fiche_decision_nationale"
+            file="gestion_recours.fiche_decision_nationale"
+
+    />
+
+</odoo>

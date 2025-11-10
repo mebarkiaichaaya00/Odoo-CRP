@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="fiche_decision">
+        <t t-call="web.basic_layout">
+            <div class="page" style="direction: rtl; text-align: right; padding-top: 5px; margin-top: 0px;">
+
+                <h3 style="text-align: center;">
+                    <div style="display: inline-block; background-color: #cce5ff; border: 1px solid #000; padding: 5px;">
+                        اللجنة المحلية للطعن المسبق المؤهلة
+                    </div>
+                </h3>
+
+
+                <p>رقم:
+                    <span t-esc="reunion_id"/>
+                    /
+                    <span t-esc="annee"/>
+                </p>
+
+                <p>بمقتضى القانون رقم 08/08 المؤرخ في 16 صفر 1429 الموافق لـ 23 فيفري 2008 والمتعلق بالمنازعات في مجال
+                    الضمان الاجتماعي لا سيما المادة 06 منه ,
+                </p>
+
+                <p>
+                    المؤرخ في 16 0 1429 الموافق ل 23 فبراير 2008 والمتعلق بالمنازعات في مجال الضمان الاجتماعي لا سيما
+                    ماده سته منه
+                    وبمقتضى المرسوم التنفيذي 8 415 المؤرخ في 26 ذي الحجه 1429 الموافق ل 24 ديسمبر 2008
+                    المحدد لعدد اعضاء اللجان المحليه لطعن المسبق المؤهله في مجال الضمان الاجتماعي وتنظيمها وسيرها ،
+                </p>
+
+                <p>
+                    وبمقتضى القرار الوزاري رقم 477 مؤرخ في 15/10/2020 والمتضمن تعيين اعضاء
+                    اللجنه المحليه لطالب المسبق المؤهله في مجال الضمان الاجتماعي والمنشاه ضمن الصندوق الوطني للتقاعد
+                    لولايه
+                    <span t-esc="agence_nom"/>
+                </p>
+
+                <p>
+                    وبمقتضى القرار الوزاري رقم 477 مؤرخ في 15/10/2020 والمتضمن تعيين اعضاء
+                    اللجنه المحليه لطالب المسبق المؤهله في مجال الضمان الاجتماعي والمنشاه ضمن الصندوق الوطني للتقاعد
+                    لولايه
+                    <span t-esc="agence_nom"/>
+                </p>
+
+
+                <p>
+                    وبناء على الطعن الوارد لدى امانه اللجنة
+                    المحلية للطعم المسبق المؤهلة بتاريخ
+                    <span t-esc="recours_date"/>
+                    من طرف السيد(ة):
+                    <span t-esc="assure_nom"/>
+                    المتقاعد(ة) والمسجل(ة)
+                    تحت رقم
+                    <span t-esc="assure_id"/>
+                    بالوكالة المحلية
+                    <span t-esc="agence_nom"/>
+                    ضد القرار الصادر عن الوكالة المحلية
+                    <span t-esc="agence_nom"/>
+                    والمتعلق ب :
+                    <span t-esc="recours_objet"/>
+
+                </p>
+
+                <p>
+                    وبعد المداولات خلال الاجتماع المنعقد بتاريخ:
+                    <span t-esc="reunion_date"/>
+                    جلسة رقم
+                    <span t-esc="reunion_id"/>
+                    قررت اللجنة المحلية للطعن المسبق
+                    المؤهلة ما يلي :
+                </p>
+
+
+                <div style="border: 1px solid #000; width: 100%; padding: 10px; margin-top: 30px;">
+
+                    <h4 style="text-align: center; margin: 0;">
+                        - قـــرار -
+                    </h4>
+
+                    <p style="text-align: right; margin-top: 10px;">
+                        <span style="font-weight: bold;">في الشكل:</span>
+                        <span t-if="decision == 'refuse'">رفض</span>
+                        <span t-elif="decision == 'accepte'">قبل</span>
+                        <span t-else="">-</span>
+                        طلب السيد(ة) <span t-esc="assure_nom"/>
+                        <span t-esc="decision_texte"/>
+                        وفقا ب
+                        <span t-esc="lois_affichage"/>
+                        .
+                    </p>
+
+                </div>
+
+                <br/>
+
+
+                <p style="text-align: left; font-weight: bold;">
+                    حرر في:
+                    <span t-esc="date_aujourdhui"/>
+                </p>
+
+                <br/>
+                <br/>
+
+
+                <p style="text-align: left; font-weight: bold; text-decoration: underline;">إمضاء رئيس اللجنة المحلية
+                    للطعن المسبق
+                </p>
+
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+
+                <div style="border: 1px solid #000; width: 100%; padding: 5px;">
+
+                    <p style="text-align: right;">
+                        <span style="font-weight: bold; text-decoration: underline;">هام جدا:</span>
+                        في حاله الاعتراض على هذا القرار يمكنكم الطعن فيه امام اللجنة الوطنية للطعن المسبق المؤهلة في أجل
+                        خمسة عشر (15)
+                        يوما ابتداء من تاريخ استلامكم له ٫ وطبقا لنص المادة 13 من القانون 08-08 المؤرخ في 23 فبراير سنة
+                        2008.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+        </t>
+    </template>
+</odoo>

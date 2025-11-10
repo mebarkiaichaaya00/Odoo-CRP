@@ -1,0 +1,60 @@
+<odoo>
+    <!--liste des membres -->
+    <record id="view_membre_tree" model="ir.ui.view">
+        <field name="name">membre.tree</field>
+        <field name="model">recours.membre</field>
+        <field name="arch" type="xml">
+            <tree string="Liste des membres">
+                <field name="nom"/>
+                <field name="prenom"/>
+                <field name="date_naissance"/>
+                <field name="profile"/>
+                <field name="phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- la forme d'un membre -->
+    <record id="view_membre_form" model="ir.ui.view">
+        <field name="name">membre.form</field>
+        <field name="model">recours.membre</field>
+        <field name="arch" type="xml">
+            <form string="Détails d'un membre">
+                <sheet>
+                    <notebook>
+                        <!-- Onglet : Informations Générales -->
+                        <page string="Informations Générales">
+                            <group>
+                                <field name="nom"/>
+                                <field name="prenom"/>
+                                <field name="date_naissance"/>
+                                <field name="profile"/>
+                            </group>
+                        </page>
+
+                        <!-- Onglet : Contacts & Connexion -->
+                        <page string="Contacts et Connexion">
+                            <group>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="adresse"/>
+                                <field name="password"
+                                       groups="gestion_recours.group_secretaire_new,gestion_recours.group_secretaire_national"
+                                />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ✅ Action pour afficher la liste des membres -->
+    <record id="action_membre" model="ir.actions.act_window">
+        <field name="name">Membres</field>
+        <field name="res_model">recours.membre</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active_compte', '=', True)]</field>
+    </record>
+
+</odoo>

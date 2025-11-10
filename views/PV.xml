@@ -1,0 +1,33 @@
+<odoo>
+  <template id="pv_reunion_template">
+    <t t-call="web.external_layout">
+      <div class="page">
+        <h2>Procès-Verbal de Réunion</h2>
+
+        <p><strong>Date :</strong> <t t-esc="doc.date"/></p>
+        <p><strong>Heure :</strong> <t t-esc="doc.heure"/></p>
+
+        <h3>Membres Présents</h3>
+        <ul>
+          <t t-foreach="doc.present_ids" t-as="membre">
+            <li><t t-esc="membre.name"/></li>
+          </t>
+        </ul>
+
+        <h3>Recours Traités</h3>
+        <t t-foreach="doc.recours_ids.filtered(lambda r: r.state in ['traite', 'traiteN'])" t-as="recours">
+          <div style="margin-bottom: 15px;">
+            <p><strong>Assuré :</strong> <t t-esc="recours.assure_id.name"/></p>
+            <p><strong>Objet :</strong> <t t-esc="recours.objet"/></p>
+            <p><strong>Décision :</strong></p>
+            <ul>
+              <t t-foreach="recours.decision_ids" t-as="decision">
+                <li><t t-esc="decision.description"/></li>
+              </t>
+            </ul>
+          </div>
+        </t>
+      </div>
+    </t>
+  </template>
+</odoo>

@@ -1,0 +1,106 @@
+<odoo>
+    <!-- ✅ Vue Kanban : Liste des employés -->
+    <record id="view_personnel_kanban" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.personnel</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card">
+                            <!-- Image de profil -->
+                            <div class="oe_kanban_image">
+                                <img t-att-src="kanban_image('hr.employee', record.id.raw_value)"
+                                     class="rounded-circle"
+                                     width="48" height="48"
+                                     alt="Photo de l'employé"/>
+                            </div>
+
+                            <!-- Informations de l'employé -->
+                            <div class="oe_kanban_card_title">
+                                <strong>
+                                    <t t-esc="record.name.raw_value"/>
+                                </strong>
+                            </div>
+
+                            <div class="oe_kanban_card_body">
+                                <!-- Profil -->
+                                <t t-if="record.profile and record.profile.raw_value">
+                                    <div>
+                                        <span class="text-muted">Profil:</span>
+                                        <strong>
+                                            <t t-esc="dict(record.profile.selection).get(record.profile.raw_value, '')"/>
+                                        </strong>
+                                    </div>
+                                </t>
+
+                                <!-- Email -->
+                                <t t-if="record.work_email and record.work_email.raw_value">
+                                    <div>
+                                        <span class="text-muted">Email:</span>
+                                        <t t-esc="record.work_email.raw_value"/>
+                                    </div>
+                                </t>
+
+                                <!-- Numéro de téléphone -->
+                                <t t-if="record.mobile_phone and record.mobile_phone.raw_value">
+                                    <div>
+                                        <span class="text-muted">Téléphone:</span>
+                                        <t t-esc="record.mobile_phone.raw_value"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_personnel_form_inherited" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherited</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <field name="department_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="work_phone" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="job_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="parent_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="coach_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="job_title" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="category_ids" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group>
+                    <field name="profile"/>
+                    <field name="password" widget="password"/>
+                    <field name="user_id" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  Action pour afficher la liste des employés en mode Kanban + Form -->
+    <record id="action_personnel" model="ir.actions.act_window">
+        <field name="name">Personnels</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('active', '=', True)]</field>
+    </record>
+</odoo>

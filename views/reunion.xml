@@ -1,0 +1,130 @@
+<odoo>
+   <!-- Liste des réunions -->
+   <record id="view_reunion_tree" model="ir.ui.view">
+       <field name="name">reunion.tree</field>
+       <field name="model">recours.reunion</field>
+       <field name="arch" type="xml">
+           <tree decoration-danger="state == 'pas_commencer'"
+                 decoration-success="state == 'terminer'">
+               <field name="date"/>
+               <field name="heure"/>
+               <field name="state"/>
+               <field name="commission_id"/>
+           </tree>
+       </field>
+   </record>
+
+   <!-- La forme d'une réunion -->
+   <record id="view_reunion_form" model="ir.ui.view">
+       <field name="name">reunion.form</field>
+       <field name="model">recours.reunion</field>
+       <field name="arch" type="xml">
+           <form string="Réunion">
+               <sheet>
+                   <!-- Barre de statut -->
+                   <field name="state" widget="statusbar" statusbar_visible="pas_commencer,en_cours,termine"/>
+
+                   <header>
+
+                       <!-- Bouton commencer -->
+                       <button name="action_commencer_reunion"
+                               string="Commencer"
+                               type="object"
+                               attrs="{'invisible': [('state', 'in', ['en_cours','termine'])]}"
+                               groups="gestion_recours.group_secretaire_new"
+                       />
+
+                       <!-- Bouton "Annuler commencer" -->
+                       <button name="action_annuler_commencer"
+                               string="Annuler Commencer"
+                               type="object"
+                               attrs="{'invisible': [('state', 'in', ['pas_commencer','termine'])]}"
+                               groups="gestion_recours.group_secretaire_new"
+                       />
+
+                       <!-- Bouton " terminer " -->
+                       <button name="action_terminer_reunion"
+                               string="Terminer"
+                               type="object"
+                               attrs="{'invisible': [('state', 'in', ['pas_commencer','termine'])]}"
+                               groups="gestion_recours.group_secretaire_new"
+                       />
+
+                       <!-- Bouton "Annuler termine" -->
+                 <!--      <button name="action_annuler_termine"
+                               string="Annuler Terminer"
+                               type="object"
+                               attrs="{'invisible': [('state', 'in', ['pas_commencer','en_cours'])]}"/>
+                 -->
+                   </header>
+
+                   <group>
+                       <field name="date" attrs="{'readonly': [('state', '!=', 'pas_commencer')]}"/>
+                       <field name="heur" attrs="{'readonly': [('state', '!=', 'pas_commencer')]}"/>
+                       <field name="minute" attrs="{'readonly': [('state', '!=', 'pas_commencer')]}"/>
+                       <field name="heure" attrs="{'readonly': [('state', '!=', 'pas_commencer')]}"/>
+                       <field name="commission_id" domain="[('date_fin', '>=', current_date)]"
+                              attrs="{'readonly': [('state', '!=', 'pas_commencer')]}"/>
+                   </group>
+                   <notebook>
+                       <page string="Membres" attrs="{'invisible': [('state', '!=', 'pas_commencer')]}">
+                           <field name="membre_ids" widget="many2many_list">
+                               <tree>
+                                   <field name="nom"/>
+                                   <field name="prenom"/>
+                                   <field name="profile"/>
+                                   <field name="phone"/>
+                               </tree>
+                           </field>
+                       </page>
+                       <page string="Recous à Traités" groups="gestion_recours.group_secretaire_new"
+                             attrs="{'readonly': [('state', '!=', 'pas_commencer')]}">
+                           <field name="recours_ids" widget="many2many_list" domain="[('state', '=', 'pret')]">
+                               <tree decoration-success="decision_state == 'accepte'"
+                                     decoration-danger="decision_state == 'refuse'">
+                                   <field name="objet"/>
+                                   <field name="date"/>
+                                   <field name="assure_id"/>
+                                   <field name="state"/>
+                                   <field name="decision_state" invisible="true"/>
+                                   <button name="action_voir_decision" string="Fiche Décision"
+                                           attrs="{'invisible': [('state', 'in', ['init','pret','selectionne','en_cours'])]}"
+                                           type="object" class="btn btn-primary"
+                                           context="{'recours_id': id, 'reunion_id': parent.id}"
+                                           />
+                               </tree>
+                           </field>
+                       </page>
+                       <page string="Membres présents" groups="gestion_recours.group_presidentL"
+                             attrs="{'invisible': [('state', 'not in', ['en_cours','termine'])]}"
+                       >
+                           <field name="present_ids" widget="many2many_list" domain="[('id', 'in', membre_ids)]"
+                                  attrs="{'readonly': [('state', '=', 'termine')]}">
+                               <tree>
+                                   <field name="nom"/>
+                                   <field name="prenom"/>
+                                   <field name="profile"/>
+                                   <field name="phone"/>
+                               </tree>
+                           </field>
+                       </page>
+                   </notebook>
+               </sheet>
+           </form>
+       </field>
+   </record>
+
+
+   <!-- liste des réunions -->
+   <record id="action_reunion" model="ir.actions.act_window">
+       <field name="name">Liste des Réunions</field>
+       <field name="type">ir.actions.act_window</field>
+       <field name="res_model">recours.reunion</field>
+       <field name="view_mode">tree,form</field>
+       <field name="domain">[('state', 'not in', ['termine'])]</field>
+       <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_reunion_tree')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_reunion_form')})]"/>
+
+   </record>
+</odoo>

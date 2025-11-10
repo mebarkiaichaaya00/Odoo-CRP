@@ -1,0 +1,59 @@
+<odoo>
+    <!--liste des commissions -->
+    <record id="view_commission_tree" model="ir.ui.view">
+        <field name="name">commission.tree</field>
+        <field name="model">recours.commission</field>
+        <field name="arch" type="xml">
+            <tree string="Liste des commissions">
+                <field name="ref"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="type"/>
+                <field name="agence_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- la forme d'une commission -->
+    <record id="view_commission_form" model="ir.ui.view">
+        <field name="name">commission.form</field>
+        <field name="model">recours.commission</field>
+        <field name="arch" type="xml">
+            <form string="Détails d'une commission">
+                <sheet>
+                    <notebook>
+                        <!-- Onglet : Informations Générales -->
+                        <page string="Informations Générales">
+                            <group>
+                                <field name="ref"/>
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                                <field name="agence_id"/>
+                            </group>
+                        </page>
+                        <!-- Onglet : liste des membres -->
+                        <page string="Membres">
+                            <field name="membre_ids" widget="many2many_list" domain="[('actif', '=', False),('active_compte', '=', True)]">
+                                <tree editable="bottom">
+                                    <field name="nom"/>
+                                    <field name="prenom"/>
+                                    <field name="profile"/>
+                                    <field name="date_naissance"/>
+                                    <field name="phone"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ✅ Action pour afficher la liste des commissions -->
+    <record id="action_commission" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">recours.commission</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

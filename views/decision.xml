@@ -1,0 +1,46 @@
+<odoo>
+
+    <!-- Liste des decisions -->
+    <record id="view_decision_tree" model="ir.ui.view">
+        <field name="name">decision.tree</field>
+        <field name="model">recours.decision</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="state == 'refuse'"
+                  decoration-success="state == 'accepte'">
+                <field name="recours_id"/>
+                <field name="state"/>
+                <field name="texte"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- La forme d'une décision -->
+    <record id="view_decision_form" model="ir.ui.view">
+        <field name="name">decision.form</field>
+        <field name="model">recours.decision</field>
+        <field name="arch" type="xml">
+            <form string="Décision">
+                <sheet>
+                    <group>
+                        <field name="state"/>
+                        <field name="texte"/>
+                    </group>
+                    <notebook>
+                        <page string="Lois">
+                            <field name="loi_ids" widget="many2many_list"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- liste des decisions -->
+    <record id="action_decision" model="ir.actions.act_window">
+        <field name="name">Liste des Décisions</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recours.decision</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

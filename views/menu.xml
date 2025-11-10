@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu Gestion des Recours items -->
+    <menuitem id="menu_gestion_recours"
+              name="Gestion des Recours"
+              sequence="10"
+              action="action_personnel"
+              groups="group_secretaire_new,group_secretaire_national"
+    />
+
+    <!-- Menu Recours Locaux -->
+    <menuitem id="menu_recours"
+              name="Recours"
+              parent="menu_gestion_recours"
+              sequence="10"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_recours"
+              name="Liste des Recours"
+              parent="menu_recours"
+              sequence="1"
+              action="action_recours"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_reunions"
+              name="Liste des Réunions"
+              parent="menu_recours"
+              sequence="2"
+              action="action_reunion"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_reunions_en_cours"
+              name="Liste des Recours en cours"
+              parent="menu_recours"
+              sequence="3"
+              action="action_reunion_en_cours"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_reunions_test"
+              name="Liste des Réunions Terminées"
+              parent="menu_recours"
+              sequence="4"
+              action="action_reunion_directeur"
+              groups="group_secretaire_new"
+    />
+
+
+
+
+
+    <!-- Menu Gestion presidentL -->
+    <menuitem id="menu_gestion_recours_presidentL"
+              name="Gestion des Recours presidentL"
+              sequence="10"
+              action="action_reunion"
+              groups="group_presidentL"
+    />
+
+    <!-- Menu Recours presidentL -->
+    <menuitem id="menu_recours_presidentL"
+              name="Recours presidentL"
+              parent="menu_gestion_recours_presidentL"
+              sequence="10"
+              groups="group_presidentL"
+    />
+
+    <menuitem id="menu_list_reunions_presidentL"
+              name="Liste des Réunions presidentL"
+              parent="menu_recours_presidentL"
+              sequence="1"
+              action="action_reunion"
+              groups="group_presidentL"
+    />
+
+    <menuitem id="menu_list_reunions_en_cours_presidentLL"
+              name="Liste des Recours en cours presidentL"
+              parent="menu_recours_presidentL"
+              sequence="2"
+              action="action_reunion_en_cours"
+              groups="group_presidentL"
+    />
+
+
+
+
+    <!-- Menu Gestion presidentL -->
+    <menuitem id="menu_gestion_recours_presidentN"
+              name="Gestion des Recours presidentN"
+              sequence="10"
+              action="action_reunion_nationale"
+              groups="group_presidentN"
+    />
+
+    <!-- Menu Recours presidentN -->
+    <menuitem id="menu_recours_presidentN"
+              name="Recours presidentN"
+              parent="menu_gestion_recours_presidentN"
+              sequence="10"
+              groups="group_presidentN"
+    />
+
+    <menuitem id="menu_list_reunions_presidentN"
+              name="Liste des Réunions presidentN"
+              parent="menu_recours_presidentN"
+              sequence="1"
+              action="action_reunion_nationale"
+              groups="group_presidentN"
+    />
+
+    <menuitem id="menu_list_reunions_en_cours_presidentN"
+              name="Liste des Recours en cours presidentN"
+              parent="menu_recours_presidentN"
+              sequence="2"
+              action="action_reunion_en_cours_national"
+              groups="group_presidentN"
+    />
+
+
+
+
+
+
+
+    <!-- Menu Recours nationaux -->
+    <menuitem id="menu_recours_nationaux"
+              name="Recours"
+              parent="menu_gestion_recours"
+              sequence="10"
+              groups="group_secretaire_national"
+    />
+
+    <menuitem id="menu_list_recours_nationals"
+              name="Liste des Recours Nationaux"
+              parent="menu_recours_nationaux"
+              sequence="1"
+              action="action_recours_nationals"
+              groups="group_secretaire_national"
+    />
+
+    <menuitem id="menu_list_reunions_nationales"
+              name="Liste des Réunions Nationales"
+              parent="menu_recours_nationaux"
+              sequence="2"
+              action="action_reunion_nationale"
+              groups="group_secretaire_national"
+    />
+
+    <menuitem id="menu_list_reunions_en_cours_national"
+              name="Liste des Recours en cours Nationales"
+              parent="menu_recours_nationaux"
+              sequence="3"
+              action="action_reunion_en_cours_national"
+              groups="group_secretaire_national"
+    />
+
+    <menuitem id="menu_list_reunions_terminees_national"
+              name="Liste des Réunions Terminées Nationales"
+              parent="menu_recours_nationaux"
+              sequence="4"
+              action="action_reunion_terminee_national"
+              groups="group_secretaire_national"
+    />
+
+
+
+    <!-- Menu Recours Locaux -->
+    <menuitem id="menu_recours"
+              name="Recours"
+              parent="menu_gestion_recours"
+              sequence="10"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_recours"
+              name="Liste des Recours"
+              parent="menu_recours"
+              sequence="1"
+              action="action_recours"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_reunions"
+              name="Liste des Réunions"
+              parent="menu_recours"
+              sequence="2"
+              action="action_reunion"
+              groups="group_secretaire_new"
+    />
+
+    <menuitem id="menu_list_reunions_en_cours"
+              name="Liste des Recours en cours"
+              parent="menu_recours"
+              sequence="3"
+              action="action_reunion_en_cours"
+              groups="group_secretaire_new"
+    />
+
+
+
+
+
+    <!-- Configuration -->
+    <!-- elle fonctionne très bien -->
+    <menuitem id="menu_configurations"
+              name="Configurations"
+              parent="menu_gestion_recours"
+              sequence="10"
+              groups="group_secretaire_new,group_secretaire_national"
+    />
+
+    <!-- la liste des agences -->
+    <menuitem id="menu_agences_list"
+              name="Liste des Agences"
+              action="action_agence"
+              parent="menu_configurations"
+              sequence="1"
+              groups="group_administrateur"
+    />
+
+    <!-- la liste des personnels -->
+    <menuitem id="menu_personnels_list"
+              name="Liste des Personnels"
+              action="action_personnel"
+              parent="menu_configurations"
+              sequence="2"
+              groups="group_secretaire_new,group_secretaire_national"
+    />
+
+    <!-- la liste des assurés -->
+    <menuitem id="menu_assures_list"
+              name="Liste des Assurés"
+              action="action_assure"
+              parent="menu_configurations"
+              sequence="3"
+              groups="group_secretaire_new"
+    />
+
+    <!-- la liste des commissions -->
+    <menuitem id="menu_commissions_list"
+              name="Liste des Commissions"
+              action="action_commission"
+              parent="menu_configurations"
+              sequence="4"
+              groups="group_secretaire_new,group_secretaire_national"
+    />
+
+    <!-- la liste des membres -->
+    <menuitem id="menu_membres_list"
+              name="Liste des Membres"
+              action="action_membre"
+              parent="menu_configurations"
+              sequence="5"
+              groups="group_secretaire_new,group_secretaire_national"
+    />
+
+    <!-- la liste des lois -->
+    <menuitem id="menu_lois_list"
+              name="Liste des Lois"
+              action="action_loi"
+              parent="menu_configurations"
+              sequence="6"
+              groups="group_administrateur"
+    />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Menu Directeur -->
+    <menuitem id="menu_gestion_recours_directeur"
+              name="Gestion des Recours Directeur"
+              sequence="10"
+              action="action_recours_directeur"
+              groups="group_directeur"
+    />
+
+    <!-- Menu Recours -->
+    <menuitem id="menu_recours_directeur"
+              name="Recours directeur"
+              parent="menu_gestion_recours_directeur"
+              sequence="10"
+              groups="group_directeur"
+    />
+
+    <menuitem id="menu_list_reunions_directeur"
+              name="Liste des Réunions Directeur"
+              parent="menu_recours_directeur"
+              sequence="1"
+              action="action_reunion_directeur"
+              groups="group_directeur"
+    />
+
+    <menuitem id="menu_list_recours_directeur"
+              name="Liste des Recours Directeur"
+              parent="menu_recours_directeur"
+              sequence="2"
+              action="action_recours_directeur"
+              groups="group_directeur"
+    />
+
+    <menuitem id="menu_list_decision_directeur"
+              name="Liste des Décisions Directeur"
+              parent="menu_recours_directeur"
+              sequence="3"
+              action="action_decision_directeur"
+              groups="group_directeur"
+    />
+
+
+
+</odoo>

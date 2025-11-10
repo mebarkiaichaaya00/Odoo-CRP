@@ -1,0 +1,96 @@
+<odoo>
+
+    <!-- Liste des Recours -->
+    <record id="view_recours_en_cours_national_treeN" model="ir.ui.view">
+        <field name="name">recours.tree</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="decision_count == 2"
+                  decoration-danger="decision_count == 1">
+                <field name="objetN"/>
+                <field name="dateN"/>
+                <field name="assure_id"/>
+                <field name="state"/>
+                <field name="decision_count" invisible="true"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- La forme d'un recours -->
+    <record id="view_recours_en_cours_national_formN" model="ir.ui.view">
+        <field name="name">recours.form</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <form string="Recours">
+                <sheet>
+                    <notebook>
+                        <page string="Détails">
+                            <group>
+                                <field name="objetN" readonly="True"/>
+                                <field name="dateN" readonly="True"/>
+                                <field name="state" invisible="True" readonly="True"/>
+                            </group>
+                        </page>
+
+                        <page string="Pièces Jointes">
+                            <field name="piece_ids" widget="one2many_list" readonly="True"/>
+                        </page>
+
+                        <page string="Informations Générales">
+                            <group>
+                                <field name="num_ss"/>
+                                <field name="nom"/>
+                                <field name="prenom"/>
+                                <field name="date_naissance"/>
+                                <field name="genre"/>
+                            </group>
+                        </page>
+
+                        <!-- Onglet : Contacts & Connexion -->
+                        <page string="Contacts">
+                            <group>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="adresse"/>
+                            </group>
+                        </page>
+
+                        <!-- Onglet : Dossier de Retraite -->
+                        <page string="Dossier de Retraite">
+                            <group>
+                                <field name="num_dossier"/>
+                                <field name="date_dossier"/>
+                                <field name="date_cessation_activites"/>
+                                <field name="date_effet"/>
+                                <field name="date_revision"/>
+                                <field name="montant_servies"/>
+                                <field name="regime_salarie"/>
+                                <field name="non_salarie"/>
+                                <field name="regime_etranger"/>
+                                <field name="moudjahid"/>
+                                <field name="fils_chahid"/>
+                                <field name="gratuit"/>
+                                <field name="autres_ressources"/>
+                            </group>
+                        </page>
+                        <page string="Décision" groups="gestion_recours.group_presidentN">
+                            <field name="decision_ids" widget="one2many_list"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Liste des recours de la réunion en cours -->
+    <record id="action_reunion_en_cours_national" model="ir.actions.act_window">
+        <field name="name">Liste des Recours en Cours Nationaux</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recours.recours</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('reunion_ids.state', '=', 'en_cours')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_recours_en_cours_national_treeN')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_recours_en_cours_national_formN')})]"/>
+    </record>
+</odoo>

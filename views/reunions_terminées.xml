@@ -1,0 +1,91 @@
+<odoo>
+   <!-- Liste des réunions -->
+   <record id="view_reunion_terminee_tree" model="ir.ui.view">
+       <field name="name">reunion.tree</field>
+       <field name="model">recours.reunion</field>
+       <field name="arch" type="xml">
+           <tree decoration-danger="state == 'pas_commencer'"
+                 decoration-success="state == 'terminer'">
+               <field name="date"/>
+               <field name="heure"/>
+               <field name="state"/>
+               <field name="commission_id"/>
+           </tree>
+       </field>
+   </record>
+
+
+   <!-- La forme d'une réunion -->
+   <record id="view_reunion_terminee_form" model="ir.ui.view">
+       <field name="name">reunion.form</field>
+       <field name="model">recours.reunion</field>
+       <field name="arch" type="xml">
+           <form string="Réunion">
+               <sheet>
+                   <!-- Barre de statut -->
+                   <field name="state" widget="statusbar" statusbar_visible="pas_commencer,en_cours,termine"/>
+
+                   <group>
+                       <field name="date" attrs="{'readonly': [('state', '=', 'termine')]}"/>
+                       <field name="heur" attrs="{'readonly': [('state', '=', 'termine')]}"/>
+                       <field name="minute" attrs="{'readonly': [('state', '=', 'termine')]}"/>
+                       <field name="heure" attrs="{'readonly': [('state', '=', 'termine')]}"/>
+                       <field name="commission_id" domain="[('date_fin', '>=', current_date)]"
+                              attrs="{'readonly': [('state', '=', 'termine')]}"/>
+                   </group>
+                   <notebook>
+                       <page string="Membres présents" attrs="{'invisible': [('state', '!=', 'pas_commencer')]}">
+                           <field name="present_ids" widget="many2many_list">
+                               <tree>
+                                   <field name="nom"/>
+                                   <field name="prenom"/>
+                                   <field name="profile"/>
+                                   <field name="phone"/>
+                               </tree>
+                           </field>
+                       </page>
+                       <page string="Recous Traités" >
+                           <field name="recours_ids" widget="many2many_list">
+                               <tree decoration-success="decision_state == 'accepte'"
+                                     decoration-danger="decision_state != 'accepte'">
+                                   <field name="objet"/>
+                                   <field name="date"/>
+                                   <field name="assure_id"/>
+                                   <field name="decision_state"/>
+                                   <button name="action_voir_decision" string="Fiche Décision"
+                                           type="object" class="btn btn-primary"
+                                           context="{'recours_id': id, 'reunion_id': parent.id}"
+                                           />
+                               </tree>
+                           </field>
+                       </page>
+                       <page string="Membres présents">
+                           <field name="present_ids" widget="many2many_list">
+                               <tree>
+                                   <field name="nom"/>
+                                   <field name="prenom"/>
+                                   <field name="profile"/>
+                                   <field name="phone"/>
+                               </tree>
+                           </field>
+                       </page>
+                   </notebook>
+               </sheet>
+           </form>
+       </field>
+   </record>
+
+
+   <!-- liste des réunions -->
+   <record id="action_reunions_terminees" model="ir.actions.act_window">
+       <field name="name">Liste des Réunions Directeur</field>
+       <field name="type">ir.actions.act_window</field>
+       <field name="res_model">recours.reunion</field>
+       <field name="view_mode">tree,form</field>
+       <field name="domain">[('state', 'in', ['termine'])]</field>
+       <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_reunion_terminee_tree')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_reunion_terminee_form')})]"/>
+
+   </record>
+</odoo>

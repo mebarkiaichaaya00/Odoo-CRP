@@ -1,0 +1,62 @@
+<odoo>
+    <!-- Liste des Recours -->
+    <record id="view_recours_directeur_tree" model="ir.ui.view">
+        <field name="name">recours.tree</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="state == 'initN'"
+                  decoration-success="state != 'initN'">
+                <field name="objetN"/>
+                <field name="dateN"/>
+                <field name="assure_id"/>
+                <field name="state"/>
+                <button name="annuler_contester" string="Annuler"
+                        attrs="{'invisible': [('state', '!=', 'initN')]}"
+                        type="object" class="btn btn-primary"
+                        confirm="Êtes-vous sûr de vouloir supprimer ce recours ?"
+                />
+            </tree>
+        </field>
+    </record>
+
+    <!-- La forme d'un recours -->
+    <record id="view_recours_directeur_form" model="ir.ui.view">
+        <field name="name">recours.form</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <form string="Recours">
+                <sheet>
+                    <!-- Barre de statut -->
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="initN,pretN,en_coursN,traiteN"/>
+
+                    <notebook>
+                        <page string="Détails">
+                            <group>
+                                <field name="assure_id" attrs="{'readonly': True}"/>
+                                <field name="personnel_id" attrs="{'readonly': True}"/>
+                                <field name="objetN" attrs="{'readonly': True}"/>
+                                <field name="dateN" attrs="{'readonly': True}"/>
+                            </group>
+                        </page>
+                        <page string="Pièces Jointes">
+                            <field name="piece_ids" widget="one2many_list" attrs="{'readonly': True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- liste des recours -->
+    <record id="action_recours_directeur" model="ir.actions.act_window">
+        <field name="name">Liste des Recours directeur</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recours.recours</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', 'in', ['initN','pretN','selectionneN','en_coursN']), ('personnel_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_recours_directeur_tree')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_recours_directeur_form')})]"/>
+    </record>
+</odoo>

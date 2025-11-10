@@ -1,0 +1,81 @@
+<odoo>
+    <!-- Liste des Recours -->
+    <record id="view_recours_tree" model="ir.ui.view">
+        <field name="name">recours.tree</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="est_en_retard"
+                  decoration-warning="state == 'init'"
+                  decoration-success="state == 'pret'">
+                <field name="objet"/>
+                <field name="date"/>
+                <field name="assure_id"/>
+                <field name="state"/>
+                <field name="est_en_retard" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- La forme d'un recours -->
+    <record id="view_recours_form" model="ir.ui.view">
+        <field name="name">recours.form</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <form string="Recours">
+                <sheet>
+                    <!-- Barre de statut -->
+                    <field name="state" widget="statusbar" statusbar_visible="init,pret,selectionne,en_cours,traite"/>
+
+                    <header>
+
+                        <!-- Bouton Valider -->
+                        <button name="action_valider_recours"
+                                string="Valider"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['init', 'en_cours', 'traite'])]}"/>
+
+                        <!-- Bouton "Annuler la Validation" -->
+                        <button name="action_annuler_validation"
+                                string="Annuler la Validation"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['pret', 'en_cours', 'traite'])]}"/>
+                    </header>
+
+                    <!-- ✅ Alerte rouge si recours dépasse 10j -->
+                    <field name="est_en_retard" invisible="1"/>
+                    <div attrs="{'invisible': [('est_en_retard', '=', False)]}"
+                         class="alert alert-danger"
+                         style="color: white; background-color: red; padding: 10px; margin-bottom: 10px;">
+                        ⚠️ Ce recours a été déposé il y a plus de 10 jours et n’est toujours pas traité !
+                    </div>
+
+                    <notebook>
+                        <page string="Détails">
+                            <group>
+                                <field name="assure_id" readonly="1"/>
+                                <field name="objet" readonly="1"/>
+                                <field name="date" readonly="1"/>
+                                <field name="state" readonly="1"/>
+                            </group>
+                        </page>
+                        <page string="Pièces Jointes">
+                            <field name="piece_ids" widget="one2many_list" attrs="{'readonly': True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- liste des recours -->
+    <record id="action_recours" model="ir.actions.act_window">
+        <field name="name">Liste des Recours</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recours.recours</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', 'in', ['pret','init'])]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_recours_tree')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_recours_form')})]"/>
+    </record>
+</odoo>

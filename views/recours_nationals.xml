@@ -1,0 +1,81 @@
+<odoo>
+    <!-- Liste des Recours -->
+    <record id="view_recours_nationals_tree" model="ir.ui.view">
+        <field name="name">recours.tree</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="est_en_retard_national"
+                  decoration-warning="state == 'initN'"
+                  decoration-success="state == 'pretN'">
+                <field name="objetN"/>
+                <field name="dateN"/>
+                <field name="assure_id"/>
+                <field name="decision_state"/>
+                <field name="state"/>
+                <field name="est_en_retard_national" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- La forme d'un recours -->
+    <record id="view_recours_nationals_form" model="ir.ui.view">
+        <field name="name">recours.form</field>
+        <field name="model">recours.recours</field>
+        <field name="arch" type="xml">
+            <form string="Recours">
+                <sheet>
+                    <!-- Barre de statut -->
+                    <field name="state" widget="statusbar" statusbar_visible="initN,pretN,selectionneN,en_coursN,traiteN"/>
+
+                    <header>
+
+                        <!-- Bouton Valider -->
+                        <button name="action_valider_recoursN"
+                                string="Valider"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['initN', 'en_coursN', 'traiteN'])]}"/>
+
+                        <!-- Bouton "Annuler la Validation" -->
+                        <button name="action_annuler_validationN"
+                                string="Annuler la Validation"
+                                type="object"
+                                attrs="{'invisible': [('state', 'not in', ['pretN', 'en_coursN', 'traiteN'])]}"/>
+                    </header>
+
+                    <!-- ✅ Alerte rouge si recours dépasse 10j -->
+                    <field name="est_en_retard_national" invisible="1"/>
+                    <div attrs="{'invisible': [('est_en_retard_national', '=', False)]}"
+                         class="alert alert-danger"
+                         style="color: white; background-color: red; padding: 10px; margin-bottom: 10px;">
+                        ⚠️ Ce recours a été déposé il y a plus de 10 jours et n’est toujours pas traité !
+                    </div>
+
+                    <notebook>
+                        <page string="Détails">
+                            <group>
+                                <field name="assure_id" attrs="{'readonly': True}"/>
+                                <field name="objetN" attrs="{'readonly': True}"/>
+                                <field name="dateN" attrs="{'readonly': True}"/>
+                            </group>
+                        </page>
+                        <page string="Pièces Jointes">
+                            <field name="piece_ids" widget="one2many_list" attrs="{'readonly': True}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- liste des recours -->
+    <record id="action_recours_nationals" model="ir.actions.act_window">
+        <field name="name">Liste des Recours nationaux</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">recours.recours</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', 'in', ['initN', 'pretN'])]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                  (0, 0, {'view_mode': 'tree', 'view_id': ref('view_recours_nationals_tree')}),
+                                  (0, 0, {'view_mode': 'form', 'view_id': ref('view_recours_nationals_form')})]"/>
+    </record>
+</odoo>

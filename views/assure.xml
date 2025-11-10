@@ -1,0 +1,80 @@
+<odoo>
+    <!--liste des assurés -->
+    <record id="view_assure_tree" model="ir.ui.view">
+        <field name="name">assure.tree</field>
+        <field name="model">recours.assure</field>
+        <field name="arch" type="xml">
+            <tree string="Liste des assurés">
+                <field name="num_ss"/>
+                <field name="nom"/>
+                <field name="prenom"/>
+                <field name="date_naissance"/>
+                <field name="phone"/>
+                <field name="agence_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- la forme d'un assuré -->
+    <record id="view_assure_form" model="ir.ui.view">
+        <field name="name">assure.form</field>
+        <field name="model">recours.assure</field>
+        <field name="arch" type="xml">
+            <form string="Détails d'Assuré">
+                <sheet>
+                    <notebook>
+                        <!-- Onglet : Informations Générales -->
+                        <page string="Informations Générales">
+                            <group>
+                                <field name="num_ss"/>
+                                <field name="nom"/>
+                                <field name="prenom"/>
+                                <field name="date_naissance"/>
+                                <field name="genre"/>
+                                <field name="agence_id"/>
+                            </group>
+                        </page>
+
+                        <!-- Onglet : Contacts & Connexion -->
+                        <page string="Contacts et Connexion">
+                            <group>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="adresse"/>
+                                <field name="password" groups="gestion_recours.group_secretaire_new"/>
+                            </group>
+                        </page>
+
+                        <!-- Onglet : Dossier de Retraite -->
+                        <page string="Dossier de Retraite">
+                            <group>
+                                <field name="num_dossier"/>
+                                <field name="date_dossier"/>
+                                <field name="date_cessation_activites"/>
+                                <field name="date_effet"/>
+                                <field name="date_revision"/>
+                                <field name="montant_servies"/>
+                                <field name="regime_salarie"/>
+                                <field name="non_salarie"/>
+                                <field name="regime_etranger"/>
+                                <field name="moudjahid"/>
+                                <field name="fils_chahid"/>
+                                <field name="gratuit"/>
+                                <field name="autres_ressources"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ✅ Action pour afficher la liste des assure -->
+    <record id="action_assure" model="ir.actions.act_window">
+        <field name="name">Assurés</field>
+        <field name="res_model">recours.assure</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active_compte', '=', True)]</field>
+    </record>
+
+</odoo>
